@@ -5,9 +5,9 @@ class ProgressScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-      appBar: AppBar(title: Text('Progress Indicator'),),
-      body: const _ProgressView()
+    return Scaffold(
+      appBar: AppBar(title: const Text('Progress  Indicator')),
+      body: const _ProgressView(),
     );
   }
 }
@@ -20,14 +20,18 @@ class _ProgressView extends StatelessWidget {
     return const Center(
       child: Column(
         children: [
-          SizedBox(height: 30,),
+          SizedBox(height: 30),
           Text('Circular progress indicator'),
-          SizedBox(height: 10,),
-          CircularProgressIndicator(strokeWidth: 2,backgroundColor: Colors.black45,),
-          SizedBox(height: 20,),
-          Text('Control progres indicatior'),
-          SizedBox(height: 10,),
-          _ControlledProgressIndicator()
+          SizedBox(height: 10),
+          CircularProgressIndicator(
+            strokeWidth: 2,
+            backgroundColor: Colors.pinkAccent,
+          ),
+
+          SizedBox(height: 20),
+          Text('Control progress indicator'),
+          SizedBox(height: 10),
+          _ControlledProgressIndicator(),
         ],
       ),
     );
@@ -35,29 +39,33 @@ class _ProgressView extends StatelessWidget {
 }
 
 class _ControlledProgressIndicator extends StatelessWidget {
-  const _ControlledProgressIndicator({super.key});
+  const _ControlledProgressIndicator();
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder(stream: Stream.periodic(const Duration(milliseconds: 300),(value){
-      return (value * 2 ) / 100; //0.0 -1.0
-    }).takeWhile((value) => value < 100),
-     builder: (context, snapshot){
-      final progressValue = snapshot.data ?? 0;
-      return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Row(children: [
-        CircularProgressIndicator(
-          value: progressValue,
-          strokeWidth: 2,
-          backgroundColor: Colors.black12,
-        ),
-        const SizedBox(width: 20,),
-        Expanded(child: LinearProgressIndicator(value:  progressValue,))
-      ],
-      ), 
-      );
-     }
-     );
+    return StreamBuilder(
+      stream: Stream.periodic(Duration(milliseconds: 300), (value) {
+        return (value * 2) / 100; //0.0 - 1.0
+      }).takeWhile((value) => value < 100),
+      builder: (context, snapshot) {
+        final progressValue = snapshot.data ?? 0;
+        return Padding(
+          padding:const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            children: [
+              CircularProgressIndicator(
+                value: progressValue,
+                strokeWidth: 2,
+                backgroundColor: Colors.purpleAccent,
+              ),
+              const SizedBox(width: 20),
+              Expanded(child: LinearProgressIndicator(
+                value: progressValue,
+                ))
+            ],
+          ),
+        );
+      },
+    );
   }
 }
